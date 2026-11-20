@@ -2,7 +2,7 @@
 
 Forecasting monthly dengue incidence in Brazil's five regions with SARIMA, and testing whether climate lagged by 1 to 4 months improves the forecast (SARIMAX). Course project for 38-615.
 
-- `dengue_sarimax_regional.ipynb`: the full analysis, step by step, with the reason for each decision.
+- `dengue_sarimax_regional.ipynb`: the full analysis, step by step.
 - `data/regional_monthly.csv`: the regional monthly series the models use (built by the notebook).
 - `figures/`: every figure in the notebook.
 - `results/test_scores.csv`: test-set scores for every model, region and horizon; `results/forecast_2025_q1.csv`: the January to March 2025 forecast.
