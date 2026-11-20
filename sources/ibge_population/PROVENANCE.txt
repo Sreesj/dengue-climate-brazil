@@ -1,0 +1,4 @@
+Files supplied by user 2026-11-14: populacao_municipios_2014_2024.csv (long) and _wide.csv.
+These are compiled tables, not raw SIDRA exports. Per the source_table column: IBGE SIDRA table 6579
+(annual population estimates) for 2014-2021 and 2024; table 4714 (2022 Census) for 2022. No 2023 value.
+The raw SIDRA exports and the script/steps used to compile them are NOT in this folder.

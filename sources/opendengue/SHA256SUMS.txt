@@ -1,0 +1,3 @@
+6bb4dbec3d891e444047354619d7bc7003e29e2f9f9cfcec29130fe605c126a2  ./opendengue/Temporal_extract_V1_3_1.zip
+c588335f25f2202e4f87d271381f385c76ffd4dcb68348f40c2a6fcab8889d4e  ./opendengue/National_extract_V1_3_1.zip
+d864f84bead932f065d8fb642636e825cd4f16ceef6c4b4f26e4609a3a64c5b5  ./opendengue/Spatial_extract_V1_3_1.zip

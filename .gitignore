@@ -1,0 +1,11 @@
+.DS_Store
+.ipynb_checkpoints/
+__pycache__/
+data/raw_unzipped/
+data/*.nc
+data/*.json
+data/*.csv.gz
+data/populacao_municipios_2014_2024_wide.csv
+sources/**/*.zip
+sources/**/*.nc
+sources/**/*.json

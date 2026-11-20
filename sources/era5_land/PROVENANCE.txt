@@ -1,0 +1,4 @@
+Original file name: e8e1ee08422865fa35407dec39d5e21b.nc (downloaded by user from Copernicus CDS, 2026-11-11)
+Dataset: ERA5-Land monthly averaged data from 1950 to present (reanalysis-era5-land-monthly-means), DOI 10.24381/cds.68d2bb30
+Product: monthly averaged reanalysis; variables d2m, t2m, tp; 2014-01 to 2024-12; area N6 W-74.5 S-34 E-34; NetCDF4; licence CC-BY
+Units: d2m,t2m in Kelvin; tp in metres (mean daily total per month)

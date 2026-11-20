@@ -1,0 +1,8 @@
+numpy
+pandas
+scipy
+xarray
+netCDF4
+statsmodels>=0.14
+matplotlib
+jupyter
