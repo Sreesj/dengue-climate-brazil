@@ -11,19 +11,19 @@ Forecasting monthly dengue incidence in Brazil's five regions with SARIMA, and t
 
 One-month-ahead forecasts on the untouched test years, 2023 to 2024 (RMSE of log incidence; lower is better):
 
-| Region | Best simple forecast | SARIMA | Fourier seasonality + ARMA (final) | Final + best climate term |
-| --- | --- | --- | --- | --- |
-| North | 0.422 | 0.374 | 0.294 | 0.265 |
-| Northeast | 0.588 | 0.469 | 0.436 | 0.451 |
-| Center-West | 0.636 | 0.365 | 0.389 | 0.405 |
-| Southeast | 0.877 | 0.406 | 0.452 | 0.484 |
-| South | 0.992 | 0.483 | 0.468 | 0.516 |
-| Mean | 0.703 | 0.419 | 0.408 | 0.424 |
+| Region | Best simple forecast | SARIMA (final) | SARIMAX (best climate term) |
+| --- | --- | --- | --- |
+| North | 0.422 | 0.374 | 0.379 |
+| Northeast | 0.588 | 0.469 | 0.472 |
+| Center-West | 0.636 | 0.365 | 0.396 |
+| Southeast | 0.877 | 0.406 | 0.437 |
+| South | 0.992 | 0.483 | 0.492 |
+| Mean | 0.703 | 0.419 | 0.435 |
 
-- The final model beats every simple forecast in every region, cutting error by about 40% on average.
-- Replacing seasonal differencing with a fixed 12-month seasonal pattern was the largest improvement on validation; on the test years it helped in three regions and was slightly worse than SARIMA in two.
-- Climate lagged 1 to 4 months did not improve the forecast: its effect is already contained in last month's case count.
-- As an early warning, the final model flagged 25 of 33 high-incidence test months with one false alarm.
+- SARIMA beats every simple forecast in every region, cutting error by about 40% on average.
+- Climate lagged 1 to 4 months did not improve the forecast on validation or on the test years: its effect is already contained in last month's case count.
+- As an early warning, SARIMA flagged 24 of 33 high-incidence test months with one false alarm.
+- Accuracy falls with the horizon; the model is most useful one month ahead.
 
 ## Data
 
