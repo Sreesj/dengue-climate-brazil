@@ -1,29 +1,37 @@
 # Dengue and climate in Brazil
 
-Forecasting monthly dengue incidence in Brazil's five regions with SARIMA, and testing whether climate lagged by 1 to 4 months improves the forecast (SARIMAX). Course project for 38-615.
+Forecasting monthly dengue incidence in Brazil's five regions and comparing six model types (nine versions) on the same task: simple rules, SARIMA/SARIMAX, linear regression (per region and pooled), lasso and random forest, with and without lagged climate. Course project for 38-615.
 
 - `dengue_sarimax_regional.ipynb`: the full analysis, step by step.
 - `data/regional_monthly.csv`: the regional monthly series the models use (built by the notebook).
 - `figures/`: every figure in the notebook.
-- `results/test_scores.csv`: test-set scores for every model, region and horizon; `results/forecast_2025_q1.csv`: the January to March 2025 forecast.
+- `results/model_comparison.csv`: validation and test scores for every model family; `results/test_scores.csv`: SARIMA test scores by region and horizon; `results/forecast_2025_q1.csv`: the January to March 2025 forecast.
 
 ## Results
 
-One-month-ahead forecasts on the untouched test years, 2023 to 2024 (RMSE of log incidence; lower is better):
+One-month-ahead forecasts, RMSE of log incidence averaged over the five regions (lower is better):
 
-| Region | Best simple forecast | SARIMA (final) | SARIMAX (best climate term) |
+| Version | Type | Validation 2020-2022 | Test 2023-2024 |
 | --- | --- | --- | --- |
-| North | 0.422 | 0.374 | 0.379 |
-| Northeast | 0.588 | 0.469 | 0.472 |
-| Center-West | 0.636 | 0.365 | 0.396 |
-| Southeast | 0.877 | 0.406 | 0.437 |
-| South | 0.992 | 0.483 | 0.492 |
-| Mean | 0.703 | 0.419 | 0.435 |
+| Linear regression, per region | Linear | 0.441 | 0.392 |
+| Lasso, per region | Regularised linear | 0.435 | 0.398 |
+| SARIMA | Time series | 0.457 | 0.419 |
+| Linear regression, pooled | Linear | 0.485 | 0.434 |
+| SARIMAX (with climate) | Time series | 0.442 | 0.435 |
+| Random forest, pooled | Tree ensemble | 0.502 | 0.559 |
+| Random forest, pooled, with climate | Tree ensemble | 0.461 | 0.603 |
+| Persistence | Simple rule | 0.650 | 0.707 |
+| Seasonal naive | Simple rule | 0.928 | 0.945 |
 
-- SARIMA beats every simple forecast in every region, cutting error by about 40% on average.
-- Climate lagged 1 to 4 months did not improve the forecast on validation or on the test years: its effect is already contained in last month's case count.
-- As an early warning, SARIMA flagged 24 of 33 high-incidence test months with one false alarm.
-- Accuracy falls with the horizon; the model is most useful one month ahead.
+Why per-region linear regression works best:
+
+- **It combines momentum and season.** Persistence (momentum only) and seasonal naive (season only) both fall far behind.
+- **It can extrapolate.** The random forest cannot forecast above the highest value it was trained on, so it missed the record 2024 epidemic.
+- **Each region gets its own season.** The pooled model shares one seasonal pattern; the North peaks in January, the others in April or May.
+- **It is already the right size.** Lasso barely changes it, so it is not overfitting.
+- **Climate does not help.** It looked useful on validation for SARIMAX and the forest, then made both worse on the test years.
+
+The margins over lasso and SARIMA are small (close to a tie); the clear gaps are against the pooled model, the forest and the simple rules.
 
 ## Data
 
