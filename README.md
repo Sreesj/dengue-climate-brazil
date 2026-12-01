@@ -1,6 +1,6 @@
 # Dengue and climate in Brazil
 
-Forecasting monthly dengue incidence in Brazil's five regions and comparing six model types (nine versions) on the same task: simple rules, SARIMA/SARIMAX, linear regression (per region and pooled), lasso and random forest, with and without lagged climate. Course project for 38-615.
+Forecasting monthly dengue incidence in Brazil's five regions and comparing six model types (eleven versions) on the same task: simple rules, SARIMA/SARIMAX, linear regression (per region and pooled), lasso and random forest, with and without lagged climate. Course project for 38-615.
 
 - `dengue_sarimax_regional.ipynb`: the full analysis, step by step.
 - `data/regional_monthly.csv`: the regional monthly series the models use (built by the notebook).
@@ -16,8 +16,10 @@ One-month-ahead forecasts, RMSE of log incidence averaged over the five regions 
 | Linear regression, per region | Linear | 0.441 | 0.392 |
 | Lasso, per region | Regularised linear | 0.435 | 0.398 |
 | SARIMA | Time series | 0.457 | 0.419 |
+| Linear regression, pooled, with climate | Linear | 0.477 | 0.420 |
 | Linear regression, pooled | Linear | 0.485 | 0.434 |
 | SARIMAX (with climate) | Time series | 0.442 | 0.435 |
+| Linear regression, per region, with climate | Linear | 0.465 | 0.443 |
 | Random forest, pooled | Tree ensemble | 0.502 | 0.559 |
 | Random forest, pooled, with climate | Tree ensemble | 0.461 | 0.603 |
 | Persistence | Simple rule | 0.650 | 0.707 |
@@ -26,12 +28,12 @@ One-month-ahead forecasts, RMSE of log incidence averaged over the five regions 
 Why per-region linear regression works best:
 
 - **It combines momentum and season.** Persistence (momentum only) and seasonal naive (season only) both fall far behind.
-- **It can extrapolate.** The random forest cannot forecast above the highest value it was trained on, so it missed the record 2024 epidemic.
+- **It can extrapolate.** The random forest can never forecast above the highest value it has seen so far in any region, and averaging keeps it well below that, so it missed the record 2024 epidemic.
 - **Each region gets its own season.** The pooled model shares one seasonal pattern; the North peaks in January, the others in April or May.
 - **It is already the right size.** Lasso barely changes it, so it is not overfitting.
-- **Climate does not help.** It looked useful on validation for SARIMAX and the forest, then made both worse on the test years.
+- **Climate adds little.** It helps only pooled linear regression, and only slightly (0.434 to 0.420). Added to the per-region model it makes it worse (0.392 to 0.443), because nine extra coefficients are too many for 96 months. SARIMAX and the forest looked better with climate on validation, then worse on the test years.
 
-The margins over lasso and SARIMA are small (close to a tie); the clear gaps are against the pooled model, the forest and the simple rules.
+The margins over lasso, SARIMA and pooled linear regression with climate are small (close to a tie); the clear gaps are against the forest and the simple rules.
 
 ## Data
 
